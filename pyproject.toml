@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.20.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "backup_dropbox"  # replace with your package name
+version = "0.1.0"
+description = "A short description of backup_dropbox"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Your Name", email = "you@example.com" },
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+]
+
+dependencies = [
+  # Example: "requests>=2.31.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "ruff>=0.0.290",
+  "black>=23.0",
+  "mypy>=1.0",
+  "coverage[toml]>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/etempelman/backup_dropbox"
+Repository = "https://github.com/etempelman/backup_dropbox"
+Issues = "https://github.com/etempelman/backup_dropbox/issues"
+Documentation = "https://github.com/etempelman/backup_dropbox/docs"
+
+[tool.hatch.version]
+path = "src/backup_dropbox/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backup_dropbox"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311"]
+
+[tool.isort]
+profile = "black"
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "B"]
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+strict = false
+
+[tool.coverage.run]
+branch = true
+source = ["src/backup_dropbox"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "--verbose --capture=tee-sys"
+testpaths = ["tests"]
